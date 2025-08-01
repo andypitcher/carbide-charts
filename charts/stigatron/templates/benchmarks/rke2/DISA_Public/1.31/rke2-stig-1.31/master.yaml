@@ -1,0 +1,408 @@
+    controls:
+    version: "rancher-profile"
+    id: 1
+    text: ""
+    type: "master"
+    groups:
+    - id: V-254553
+      text: ""
+      checks:
+      - id: V-254553-TLS-apiserver
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --tls-min-version
+            compare:
+              op: valid_elements
+              value: VersionTLS12
+            set: true
+        remediation: ""
+        scored: true
+      - id: V-254553-TLS-controller
+        text: ""
+        audit: "/bin/ps -fC $controllermanagerbin"
+        tests:
+          test_items:
+          - flag: --tls-min-version
+            compare:
+              op: valid_elements
+              value: VersionTLS12
+            set: true
+        remediation: ""
+        scored: true
+      - id: V-254553-TLS-scheduler
+        text: ""
+        audit: "/bin/ps -fC $schedulerbin"
+        tests:
+          test_items:
+          - flag: --tls-min-version
+            compare:
+              op: valid_elements
+              value: VersionTLS12
+            set: true
+        remediation: ""
+        scored: true
+      - id: V-254553-Cipher-apiserver
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --tls-cipher-suites
+            compare:
+              op: valid_elements
+              value: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_128_GCM_SHA256
+            set: true
+        remediation: ""
+        scored: true
+      - id: V-254553-Cipher-controller
+        text: ""
+        audit: "/bin/ps -fC $controllermanagerbin"
+        tests:
+          test_items:
+          - flag: --tls-cipher-suites
+            compare:
+              op: valid_elements
+              value: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_128_GCM_SHA256
+            set: true
+        remediation: ""
+        scored: true
+      - id: V-254553-Cipher-scheduler
+        text: ""
+        audit: "/bin/ps -fC $schedulerbin"
+        tests:
+          test_items:
+          - flag: --tls-cipher-suites
+            compare:
+              op: valid_elements
+              value: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_256_GCM_SHA384,TLS_RSA_WITH_AES_128_GCM_SHA256
+            set: true
+        remediation: ""
+        scored: true
+
+    - id: "V-254554"
+      text: ""
+      checks:
+      - id: V-254554
+        text: ""
+        audit: "/bin/ps -fC $controllermanagerbin"
+        tests:
+          test_items:
+          - flag: --use-service-account-credentials
+            compare:
+              op: eq
+              value: true
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254555"
+      text: ""
+      checks:
+      - id: V-254555
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          bin_op: and
+          test_items:
+          - flag: --audit-policy-file
+            compare:
+              op: eq
+              value: "/etc/rancher/rke2/audit-policy.yaml"
+            set: true
+          - flag: --audit-log-mode
+            compare:
+              op: eq
+              value: blocking-strict
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254556"
+      text: ""
+      checks:
+      - id: V-254556
+        text: ""
+        audit: "/bin/ps -fC $controllermanagerbin"
+        tests:
+          test_items:
+          - flag: --bind-address
+            compare:
+              op: eq
+              value: "127.0.0.1"
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254557"
+      text: ""
+      checks:
+      - id: V-254557
+        text: ""
+        audit: "/bin/ps -fC $kubeletbin"
+        tests:
+          test_items:
+          - flag: --anonymous-auth
+            compare:
+              op: eq
+              value: false
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254558"
+      text: ""
+      checks:
+      - id: V-254558
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --insecure-port
+            set: false
+        remediation: ""
+        scored: true
+    - id: "V-254559"
+      text: ""
+      checks:
+      - id: V-254559
+        text: ""
+        audit: "/bin/ps -fC $kubeletbin"
+        tests:
+          test_items:
+          - flag: --read-only-port
+            compare:
+              op: eq
+              value: "0"
+            set: true
+        remediation: ""
+        scored: true
+      #Need to fix
+    - id: "V-254560"
+      text: ""
+      checks:
+      - id: V-254560
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --insecure-bind-address
+            set: false
+        remediation: ""
+        scored: true
+    - id: "V-254561"
+      text: ""
+      checks:
+      - id: V-254561
+        text: ""
+        audit: "/bin/ps -fC $kubeletbin"
+        tests:
+          test_items:
+          - flag: --authorization-mode
+            compare:
+              op: eq
+              value: "Webhook"
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254562"
+      text: ""
+      checks:
+      - id: V-254562
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --anonymous-auth
+            compare:
+              op: eq
+              value: false
+            set: true
+        remediation: ""
+        scored: true
+    - id: "V-254563"
+      text: ""
+      checks:
+      - id: V-254563
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --audit-log-maxage
+            compare:
+              op: gte
+              value: 30
+            set: true
+        remediation: ""
+        scored: true
+
+    # MANUAL
+    - id: "V-254564"
+      text: ""
+      checks:
+      - id: V-254564
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    # MANUAL
+    - id: "V-254565"
+      text: ""
+      checks:
+      - id: V-254565
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    # MANUAL
+    - id: "V-254566"
+      text: ""
+      checks:
+      - id: V-254566
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    # MANUAL
+    - id: "V-254567"
+      text: ""
+      checks:
+      - id: V-254567
+        text: ""
+        type: "skip"
+        remediation: ""
+    - id: "V-254568"
+      text: ""
+      checks:
+      - id: V-254568
+        text: ""
+        audit: "/bin/ps -fC $kubeletbin"
+        tests:
+          test_items:
+          - flag: --streaming-connection-idle-timeout
+            compare:
+              op: eq
+              value: "5m"
+            set: true
+        remediation: ""
+        scored: true
+
+    - id: "V-254569"
+      text: ""
+      checks:
+      - id: V-254569
+        text: ""
+        audit: "/bin/ps -fC $kubeletbin"
+        tests:
+          test_items:
+          - flag: --protect-kernel-defaults
+            compare:
+              op: eq
+              value: true
+            set: true
+        remediation: ""
+        scored: true
+
+    # MANUAL
+    - id: "V-254570"
+      text: ""
+      checks:
+      - id: V-254570
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    - id: "V-254571"
+      text: ""
+      checks:
+      - id: V-254571
+        text: ""
+        audit_config: "/bin/cat $psaconf"
+        tests:
+          bin_op: and
+          test_items:
+            - path: '{.plugins[0].configuration.defaults.enforce}'
+              compare:
+                op: eq
+                value: "restricted"
+            - path: '{.plugins[0].configuration.defaults.enforce-version}'
+              compare:
+                op: eq
+                value: "latest"
+              
+            - path: '{.plugins[0].configuration.defaults.audit}'
+              compare:
+                op: eq
+                value: "restricted"
+            - path: '{.plugins[0].configuration.defaults.audit-version}'
+              compare:
+                op: eq
+                value: "latest"
+
+            - path: '{.plugins[0].configuration.defaults.warn}'
+              compare:
+                op: eq
+                value: "restricted"
+            - path: '{.plugins[0].configuration.defaults.warn-version}'
+              compare:
+                op: eq
+                value: "latest"
+        remediation: ""
+        scored: true
+
+    - id: "V-254572"
+      text: ""
+      checks:
+      - id: V-254572
+        text: ""
+        audit: "/bin/ps -fC $apiserverbin"
+        tests:
+          test_items:
+          - flag: --authorization-mode
+            compare:
+              op: eq
+              value: "RBAC,Node"
+            set: true
+        remediation: ""
+        scored: true
+
+    - id: "V-254573"
+      text: ""
+      checks:
+      - id: V-254573
+        text: ""
+        audit_config: "/bin/cat $kubernetesconf"
+        tests:
+          bin_op: or
+          test_items:
+            - path: '{.secrets-encryption}'
+              compare:
+                op: eq
+                value: true
+            - path: '{.secrets-encryption}'
+              set: false
+        remediation: ""
+        scored: true
+
+    # MANUAL
+    - id: "V-254574"
+      text: ""
+      checks:
+      - id: V-254574
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    # MANUAL
+    - id: "V-254575"
+      text: ""
+      checks:
+      - id: V-254575
+        text: ""
+        type: "skip"
+        remediation: ""
+
+    # MANUAL
+    - id: "V-268321"
+      text: ""
+      checks:
+      - id: V-268321
+        text: ""
+        type: "skip"
+        remediation: ""
